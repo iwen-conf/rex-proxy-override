@@ -1,8 +1,8 @@
 name: Rex 强制走代理
 desc: |-
-  让 Rex.app / rex 服务以及 Tailscale 控制面一定走真实出口，已登录的 Tailnet 直连。
+  让 Rex.app / rex 服务默认走 DIRECT，不走懒猫微服节点。
   Stash 里请用 jsDelivr 文件地址导入，不要填 link.stash.ws。
-  策略组「Rex」用 include-all 拉全部节点；第一项会成为默认出口。
+  策略组「Rex」第一项是 DIRECT；组里不含懒猫 / Lzc。
 author: iwen-conf
 homepage: https://github.com/iwen-conf/rex-proxy-override
 icon: https://cdn.jsdelivr.net/gh/iwen-conf/rex-proxy-override@main/icon.png
@@ -15,8 +15,10 @@ proxy-groups:
   - name: Rex
     type: select
     icon: https://cdn.jsdelivr.net/gh/iwen-conf/rex-proxy-override@main/icon.png
+    proxies:
+      - DIRECT
     include-all: true
-    exclude-filter: "(?i)直连|漏网|兜底|拦截|广告|DIRECT|REJECT|Traffic|Expire|流量|到期"
+    exclude-filter: "(?i)漏网|兜底|拦截|广告|REJECT|Traffic|Expire|流量|到期|懒猫|Lzc|Lazycat|lzc"
 
 sniffer:
   enable: true
