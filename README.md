@@ -62,7 +62,7 @@ https://raw.githubusercontent.com/iwen-conf/rex-proxy-override/main/rex-proxy.st
 
 ## 覆写内容
 
-- 策略组 **Rex**：`include-all` 拉全部节点，排除直连 / 漏网 / 广告 / 流量信息组。组内第一项是默认出口。
+- 策略组 **Rex**：`include-all` 拉全部节点，排除直连 / 漏网 / 广告 / 流量信息组。组内第一项是默认出口。覆写列表和策略组共用 [Rex.app 图标](https://cdn.jsdelivr.net/gh/iwen-conf/rex-proxy-override@main/icon.png)。
 - `find-process-mode: strict`，并打开域名嗅探（直连 IP 时仍能按 SNI 匹配）。
 - 前置规则（插到订阅 `rules` 最前面）：
 
