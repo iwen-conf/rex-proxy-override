@@ -1,0 +1,40 @@
+name: Rex 强制走代理
+desc: |-
+  让 Rex.app / rex 服务以及 Tailscale 控制面一定走真实出口，已登录的 Tailnet 直连。
+  Stash 里请用 jsDelivr 文件地址导入，不要填 link.stash.ws。
+  策略组「Rex」用 include-all 拉全部节点；第一项会成为默认出口。
+author: iwen-conf
+homepage: https://github.com/iwen-conf/rex-proxy-override
+category: 分流
+
+find-process-mode: strict
+ipv6: true
+
+proxy-groups:
+  - name: Rex
+    type: select
+    include-all: true
+    exclude-filter: "(?i)直连|漏网|兜底|拦截|广告|DIRECT|REJECT|Traffic|Expire|流量|到期"
+
+sniffer:
+  enable: true
+  parse-pure-ip: true
+  sniff:
+    TLS:
+      ports: [443, 8443]
+    HTTP:
+      ports: [80, "8080-8880"]
+
+rules:
+  - DOMAIN-SUFFIX,ts.net,DIRECT
+  - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+  - IP-CIDR6,fd7a:115c:a1e0::/48,DIRECT,no-resolve
+  - AND,((DOMAIN-SUFFIX,tailscale.com),(NETWORK,udp),(DST-PORT,443)),REJECT
+  - AND,((DOMAIN-SUFFIX,tailscale.io),(NETWORK,udp),(DST-PORT,443)),REJECT
+  - PROCESS-NAME,Rex,Rex
+  - PROCESS-NAME,rex,Rex
+  - PROCESS-PATH-REGEX,(?i)(/Applications/Rex\.app/|Rex Server\.app/|Rex Server\.rex/|/com\.superlogical\.rex/),Rex
+  - DOMAIN-SUFFIX,tailscale.com,Rex
+  - DOMAIN-SUFFIX,tailscale.io,Rex
+  - DOMAIN-SUFFIX,superlogical.com,Rex
+  - IP-CIDR6,2606:b740::/32,Rex,no-resolve
